@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A-1 Peshawari Chapli Kabab & BBQ — Serving authentic Peshawari flavors in Karachi since 1984. Experience the finest Chapli Kabab, BBQ, Karahi, Nihari, and traditional Pakistani cuisine." />
+  <meta name="keywords" content="Peshawari Chapli Kabab, BBQ Karachi, Nihari, Karahi, Shah Faisal Colony, Pakistani restaurant" />
+  <title>A-1 Peshawari Chapli Kabab & BBQ | Karachi Since 1984</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES & RESET
+    ============================================================ */
+    :root {
+      --crimson:     #B01020;
+      --crimson-deep:#7A0A18;
+      --crimson-glow:#FF2040;
+      --gold:        #C9A84C;
+      --gold-light:  #F0D080;
+      --gold-pale:   #F8ECC0;
+      --dark:        #0A0705;
+      --dark-2:      #110D0A;
+      --dark-3:      #1A1410;
+      --dark-card:   #1E1812;
+      --smoke:       #C8BDB0;
+      --smoke-dim:   #80756A;
+      --white:       #FDFAF6;
+      --nav-h:       80px;
+      --radius-sm:   6px;
+      --radius-md:   14px;
+      --radius-lg:   28px;
+      --transition:  0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--dark);
+      color: var(--smoke);
+      font-family: 'Lato', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+    ul  { list-style: none; }
+
+    /* ============================================================
+       LOADER
+    ============================================================ */
+    #loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--dark);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 24px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+
+    .loader-emblem {
+      width: 80px; height: 80px;
+      border: 2px solid var(--crimson);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    .loader-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ============================================================
+       SCROLLBAR
+    ============================================================ */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--dark-2); }
+    ::-webkit-scrollbar-thumb { background: var(--crimson); border-radius: 3px; }
+
+    /* ============================================================
+       TYPOGRAPHY HELPERS
+    ============================================================ */
+    .section-label {
+      display: inline-block;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .section-title span { color: var(--gold); }
+    .section-desc {
+      max-width: 600px;
+      margin-top: 16px;
+      font-size: 1rem;
+      color: var(--smoke-dim);
+      line-height: 1.8;
+    }
+    .divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      margin: 20px 0;
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(20px, 5vw, 60px);
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(10,7,5,0.96);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 2px 40px rgba(0,0,0,0.6);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+
+    .nav-logo {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .nav-logo-main {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--white);
+      letter-spacing: 0.06em;
+    }
+    .nav-logo-main span { color: var(--gold); }
+    .nav-logo-sub {
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 36px;
+    }
+    .nav-links a {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      position: relative;
+      transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-reserve {
+      padding: 10px 24px;
+      background: var(--crimson);
+      color: var(--white) !important;
+      font-size: 0.75rem !important;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), transform var(--transition) !important;
+    }
+    .nav-reserve:hover { background: var(--crimson-glow) !important; transform: translateY(-1px); }
+    .nav-reserve::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px;
+      background: var(--white);
+      transition: var(--transition);
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      position: fixed; top: var(--nav-h); left: 0; right: 0;
+      background: rgba(10,7,5,0.98);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding: 24px 32px;
+      display: flex; flex-direction: column; gap: 20px;
+      transform: translateY(-110%);
+      transition: transform var(--transition);
+      z-index: 999;
+    }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      color: var(--smoke);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    /* Cinematic dark background with texture */
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(176,16,32,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 80%, rgba(201,168,76,0.08) 0%, transparent 50%),
+        linear-gradient(165deg, #1A0E08 0%, #0A0705 40%, #0D0A06 100%);
+    }
+
+    /* Animated grain overlay */
+    .hero-grain {
+      position: absolute; inset: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grain 0.5s steps(2) infinite;
+    }
+    @keyframes grain {
+      0%,100% { transform: translate(0,0); }
+      10%      { transform: translate(-2%,-2%); }
+      30%      { transform: translate(2%,-1%); }
+      50%      { transform: translate(-1%, 2%); }
+      70%      { transform: translate(1%, 1%); }
+      90%      { transform: translate(-1%,-2%); }
+    }
+
+    /* Decorative circle rings */
+    .hero-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.08);
+      animation: pulse-ring 6s ease-in-out infinite;
+    }
+    .hero-ring:nth-child(1) { width: 500px; height: 500px; animation-delay: 0s; }
+    .hero-ring:nth-child(2) { width: 750px; height: 750px; animation-delay: 1.5s; }
+    .hero-ring:nth-child(3) { width: 1000px; height: 1000px; animation-delay: 3s; }
+    @keyframes pulse-ring {
+      0%,100% { opacity: 0.4; transform: scale(1); }
+      50%      { opacity: 0.12; transform: scale(1.03); }
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0;
+      animation: heroFadeIn 1.2s ease both;
+    }
+    @keyframes heroFadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-est {
+      font-size: 0.65rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      opacity: 0; animation: fadeUp 0.8s 0.3s ease forwards;
+    }
+    .hero-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-weight: 700;
+      font-size: clamp(2.2rem, 7vw, 5.5rem);
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      text-shadow: 0 0 80px rgba(176,16,32,0.5), 0 4px 30px rgba(0,0,0,0.8);
+      opacity: 0; animation: fadeUp 0.9s 0.5s ease forwards;
+    }
+    .hero-name-highlight {
+      display: block;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--crimson));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-line {
+      display: flex; align-items: center; gap: 16px;
+      margin: 22px 0;
+      opacity: 0; animation: fadeUp 0.8s 0.7s ease forwards;
+    }
+    .hero-line-bar { width: 50px; height: 1px; background: var(--gold); opacity: 0.5; }
+    .hero-line-icon { color: var(--gold); font-size: 1rem; }
+    .hero-tagline {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: var(--smoke);
+      letter-spacing: 0.04em;
+      max-width: 580px;
+      opacity: 0; animation: fadeUp 0.8s 0.9s ease forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+      margin-top: 40px;
+      opacity: 0; animation: fadeUp 0.8s 1.1s ease forwards;
+    }
+    .btn-primary {
+      padding: 16px 40px;
+      background: var(--crimson);
+      color: var(--white);
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--crimson);
+      cursor: pointer;
+      transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .btn-primary::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+    .btn-primary:hover { background: var(--crimson-glow); box-shadow: 0 8px 30px rgba(176,16,32,0.5); transform: translateY(-2px); }
+    .btn-primary:hover::before { transform: translateX(100%); }
+
+    .btn-outline {
+      padding: 16px 40px;
+      background: transparent;
+      color: var(--gold);
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(201,168,76,0.4);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .btn-outline:hover { background: rgba(201,168,76,0.08); border-color: var(--gold); transform: translateY(-2px); }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: 0; animation: fadeUp 1s 1.4s ease forwards;
+    }
+    .scroll-indicator span {
+      font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--smoke-dim);
+    }
+    .scroll-mouse {
+      width: 22px; height: 36px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 11px;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding-top: 6px;
+    }
+    .scroll-dot {
+      width: 3px; height: 6px;
+      background: var(--gold);
+      border-radius: 2px;
+      animation: scroll-anim 1.8s ease infinite;
+    }
+    @keyframes scroll-anim {
+      0%   { transform: translateY(0); opacity: 1; }
+      80%  { transform: translateY(12px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 0; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       SECTION WRAPPER
+    ============================================================ */
+    section { padding: clamp(80px, 10vw, 130px) clamp(20px, 5vw, 60px); }
+
+    .section-header { margin-bottom: 60px; }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .divider { margin: 20px auto; }
+    .section-header.centered .section-desc { margin: 16px auto 0; }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    #about { background: var(--dark-2); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+    .about-img-wrap {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .about-img-placeholder {
+      width: 100%; padding-bottom: 120%;
+      background: linear-gradient(135deg, var(--dark-3) 0%, #2A1E14 50%, #1A1008 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .about-img-placeholder::before {
+      content: '🍖';
+      font-size: 5rem;
+      opacity: 0.3;
+      filter: grayscale(1);
+    }
+    /* Decorative frame */
+    .about-frame {
+      position: absolute;
+      top: 20px; left: 20px; right: -20px; bottom: -20px;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius-md);
+      z-index: -1;
+    }
+    .about-badge {
+      position: absolute; bottom: -24px; right: -24px;
+      width: 110px; height: 110px;
+      background: var(--crimson);
+      border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border: 4px solid var(--dark-2);
+      z-index: 2;
+    }
+    .about-badge-year {
+      font-family: 'Cinzel', serif;
+      font-weight: 700; font-size: 1.6rem;
+      color: var(--white); line-height: 1;
+    }
+    .about-badge-text {
+      font-size: 0.52rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .about-stats {
+      display: flex; gap: 32px; margin-top: 48px; flex-wrap: wrap;
+    }
+    .about-stat { flex: 1; min-width: 80px; }
+    .about-stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem; font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .about-stat-label {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--smoke-dim); margin-top: 4px;
+    }
+
+    /* ============================================================
+       SIGNATURE DISHES
+    ============================================================ */
+    #dishes { background: var(--dark); }
+
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .dish-card {
+      background: var(--dark-card);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      position: relative;
+      cursor: pointer;
+    }
+    .dish-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.2);
+      border-color: rgba(201,168,76,0.3);
+    }
+    .dish-img {
+      width: 100%; padding-bottom: 62%;
+      position: relative; overflow: hidden;
+    }
+    .dish-img-inner {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4.5rem;
+      transition: transform var(--transition);
+    }
+    .dish-card:hover .dish-img-inner { transform: scale(1.1); }
+    .dish-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, var(--dark-card) 0%, transparent 60%);
+    }
+    .dish-badge {
+      position: absolute; top: 16px; right: 16px;
+      background: var(--crimson);
+      color: var(--white);
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+    .dish-body { padding: 24px; }
+    .dish-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--white); margin-bottom: 8px;
+    }
+    .dish-desc { font-size: 0.88rem; color: var(--smoke-dim); line-height: 1.7; }
+    .dish-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 20px; padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .dish-price {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--gold);
+    }
+    .dish-tag {
+      font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--smoke-dim);
+      padding: 4px 10px;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 20px;
+    }
+
+    /* Dish backgrounds */
+    .dish-bg-1 { background: linear-gradient(135deg, #2A1008, #1A0805); }
+    .dish-bg-2 { background: linear-gradient(135deg, #1A1008, #0E0A06); }
+    .dish-bg-3 { background: linear-gradient(135deg, #1A0A0A, #120808); }
+    .dish-bg-4 { background: linear-gradient(135deg, #0E1218, #0A0C12); }
+    .dish-bg-5 { background: linear-gradient(135deg, #0D1810, #080E0A); }
+    .dish-bg-6 { background: linear-gradient(135deg, #181210, #100E0A); }
+
+    /* ============================================================
+       MENU
+    ============================================================ */
+    #menu { background: var(--dark-2); }
+
+    .menu-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .menu-tab {
+      padding: 10px 24px;
+      background: transparent;
+      color: var(--smoke-dim);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .menu-tab.active, .menu-tab:hover {
+      background: var(--crimson);
+      color: var(--white);
+      border-color: var(--crimson);
+    }
+
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1px;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .menu-item {
+      background: var(--dark-card);
+      padding: 20px 24px;
+      display: flex; align-items: flex-start; gap: 16px;
+      transition: background var(--transition);
+      border-right: 1px solid rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .menu-item:hover { background: rgba(30,24,18,0.9); }
+    .menu-item-icon { font-size: 2rem; flex-shrink: 0; margin-top: 2px; }
+    .menu-item-info { flex: 1; }
+    .menu-item-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem; font-weight: 600;
+      color: var(--white); margin-bottom: 4px;
+    }
+    .menu-item-desc { font-size: 0.8rem; color: var(--smoke-dim); }
+    .menu-item-price {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem; font-weight: 700;
+      color: var(--gold); white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* ============================================================
+       GALLERY
+    ============================================================ */
+    #gallery { background: var(--dark); }
+
+    .gallery-masonry {
+      columns: 3;
+      column-gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-placeholder {
+      width: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      background: var(--dark-card);
+      border: 1px solid rgba(201,168,76,0.08);
+      transition: transform var(--transition);
+      position: relative;
+    }
+    .gallery-placeholder::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.2);
+      transition: background var(--transition);
+    }
+    .gallery-item:hover .gallery-placeholder { transform: scale(1.03); }
+    .gallery-item:hover .gallery-placeholder::after { background: rgba(176,16,32,0.25); }
+    .gallery-overlay {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity var(--transition);
+      background: rgba(0,0,0,0.4);
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-zoom {
+      width: 44px; height: 44px;
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-size: 1.2rem;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Gallery heights */
+    .gallery-h1 { padding-bottom: 75%; }
+    .gallery-h2 { padding-bottom: 120%; }
+    .gallery-h3 { padding-bottom: 65%; }
+    .gallery-h4 { padding-bottom: 100%; }
+    .gallery-h5 { padding-bottom: 80%; }
+    .gallery-h6 { padding-bottom: 140%; }
+    .gallery-h7 { padding-bottom: 70%; }
+    .gallery-h8 { padding-bottom: 110%; }
+    .gallery-h9 { padding-bottom: 85%; }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed; inset: 0; z-index: 9000;
+      background: rgba(0,0,0,0.94);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    #lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox-content {
+      text-align: center;
+      font-size: 8rem;
+      padding: 40px;
+      border-radius: var(--radius-md);
+      background: var(--dark-card);
+      border: 1px solid rgba(201,168,76,0.1);
+      max-width: 600px;
+    }
+    .lightbox-close {
+      position: absolute; top: 24px; right: 28px;
+      color: var(--white); font-size: 2rem;
+      cursor: pointer; opacity: 0.7;
+      transition: opacity 0.2s;
+      background: none; border: none;
+    }
+    .lightbox-close:hover { opacity: 1; }
+
+    /* ============================================================
+       WHY CHOOSE US
+    ============================================================ */
+    #why { background: var(--dark-2); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .why-card {
+      text-align: center;
+      padding: 44px 32px;
+      border: 1px solid rgba(201,168,76,0.08);
+      border-radius: var(--radius-md);
+      background: var(--dark);
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .why-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(201,168,76,0.05), transparent 60%);
+      opacity: 0; transition: opacity var(--transition);
+    }
+    .why-card:hover { border-color: rgba(201,168,76,0.25); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .why-card:hover::before { opacity: 1; }
+    .why-icon {
+      font-size: 2.8rem; margin-bottom: 20px;
+      display: block;
+    }
+    .why-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--white); margin-bottom: 12px;
+    }
+    .why-desc { font-size: 0.88rem; color: var(--smoke-dim); line-height: 1.8; }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    #reviews { background: var(--dark); }
+
+    .reviews-slider-wrap { max-width: 900px; margin: 0 auto; position: relative; }
+
+    .reviews-track {
+      overflow: hidden;
+    }
+    .reviews-inner {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .review-card {
+      min-width: 100%;
+      padding: 56px 60px;
+      background: var(--dark-card);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      position: relative;
+    }
+    .review-quote-icon {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 5rem;
+      color: var(--crimson);
+      opacity: 0.4;
+      line-height: 1;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .review-stars {
+      color: var(--gold);
+      font-size: 1.2rem;
+      letter-spacing: 4px;
+      margin-bottom: 24px;
+    }
+    .review-text {
+      font-size: 1.05rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--smoke);
+      line-height: 1.9;
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+    .review-author {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem; font-weight: 600;
+      color: var(--white);
+    }
+    .review-meta { font-size: 0.75rem; color: var(--smoke-dim); margin-top: 4px; }
+
+    .slider-controls {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; margin-top: 40px;
+    }
+    .slider-btn {
+      width: 44px; height: 44px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--gold);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .slider-btn:hover { background: var(--gold); color: var(--dark); }
+    .slider-dots {
+      display: flex; gap: 8px;
+    }
+    .slider-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.25);
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .slider-dot.active { background: var(--gold); transform: scale(1.3); }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    #contact { background: var(--dark-2); }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 32px; }
+    .contact-block { display: flex; gap: 20px; align-items: flex-start; }
+    .contact-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: rgba(176,16,32,0.15);
+      border: 1px solid rgba(176,16,32,0.3);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .contact-block-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 6px;
+    }
+    .contact-block-detail {
+      font-size: 0.95rem; color: var(--smoke);
+      line-height: 1.7;
+    }
+    .contact-block-detail a { color: var(--smoke); transition: color 0.2s; }
+    .contact-block-detail a:hover { color: var(--gold); }
+
+    .map-placeholder {
+      width: 100%; height: 220px;
+      background: linear-gradient(135deg, var(--dark-3), #1A1410);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 12px;
+      color: var(--smoke-dim);
+      font-size: 0.85rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .map-placeholder::before {
+      content: '📍'; font-size: 2.5rem; display: block;
+    }
+
+    .whatsapp-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 28px;
+      background: #25D366;
+      color: #fff;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), transform var(--transition);
+      margin-top: 8px;
+    }
+    .whatsapp-btn:hover { background: #20BA5A; transform: translateY(-2px); }
+
+    /* Contact form */
+    .contact-form { display: flex; flex-direction: column; gap: 20px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-label {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--smoke-dim);
+    }
+    .form-input, .form-textarea, .form-select {
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      color: var(--white);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.92rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: rgba(201,168,76,0.4);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+    }
+    .form-textarea { resize: vertical; min-height: 130px; }
+    .form-select { appearance: none; cursor: pointer; }
+
+    .form-submit {
+      width: 100%; padding: 16px;
+      background: var(--crimson); color: var(--white);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      border: none; border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .form-submit:hover { background: var(--crimson-glow); transform: translateY(-2px); }
+
+    /* Success message */
+    .form-success {
+      text-align: center; padding: 32px;
+      background: rgba(37,211,102,0.07);
+      border: 1px solid rgba(37,211,102,0.2);
+      border-radius: var(--radius-md);
+      color: #6EE89A;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 72px clamp(20px, 5vw, 60px) 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-brand { display: flex; flex-direction: column; gap: 16px; }
+    .footer-logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.2rem; color: var(--white);
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-tagline {
+      font-size: 0.85rem; font-style: italic;
+      color: var(--smoke-dim); line-height: 1.7;
+      max-width: 260px;
+    }
+    .social-links { display: flex; gap: 12px; margin-top: 8px; }
+    .social-link {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      transition: all var(--transition);
+      color: var(--smoke-dim);
+    }
+    .social-link:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.1);
+      color: var(--gold);
+    }
+    .footer-col h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--white); margin-bottom: 20px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      font-size: 0.88rem; color: var(--smoke-dim);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .hours-list { display: flex; flex-direction: column; gap: 8px; }
+    .hours-row {
+      display: flex; justify-content: space-between;
+      font-size: 0.83rem; color: var(--smoke-dim);
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .hours-row span:last-child { color: var(--smoke); }
+
+    .footer-bottom {
+      max-width: 1200px; margin: 60px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy { font-size: 0.78rem; color: var(--smoke-dim); }
+    .footer-copy span { color: var(--gold); }
+
+    /* ============================================================
+       BACK TO TOP
+    ============================================================ */
+    #back-top {
+      position: fixed; bottom: 32px; right: 32px;
+      width: 48px; height: 48px;
+      background: var(--crimson);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      opacity: 0; visibility: hidden;
+      transform: translateY(10px);
+      transition: all var(--transition);
+      z-index: 800;
+      border: none;
+      font-size: 1.1rem;
+      color: var(--white);
+      box-shadow: 0 8px 24px rgba(176,16,32,0.4);
+    }
+    #back-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    #back-top:hover { background: var(--crimson-glow); transform: translateY(-3px); }
+
+    /* ============================================================
+       FLOATING GOLD LINE ACCENT
+    ============================================================ */
+    .gold-line {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.15;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .about-grid { gap: 50px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 60px; }
+      .about-visual { display: none; }
+
+      .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+
+      .gallery-masonry { columns: 2; }
+
+      .review-card { padding: 36px 24px; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .about-stats { gap: 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .gallery-masonry { columns: 1; }
+      .hero-btns { flex-direction: column; align-items: stretch; text-align: center; }
+      .btn-primary, .btn-outline { padding: 14px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       LOADER
+  ============================================================ -->
+  <div id="loader">
+    <div class="loader-emblem"></div>
+    <p class="loader-text">A-1 Peshawari</p>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">
+      <span class="nav-logo-main">A-1 <span>Peshawari</span></span>
+      <span class="nav-logo-sub">Chapli Kabab &amp; BBQ · Est. 1984</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#dishes">Specialities</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact" class="nav-reserve">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about"   onclick="closeMobile()">About</a>
+    <a href="#dishes"  onclick="closeMobile()">Specialities</a>
+    <a href="#menu"    onclick="closeMobile()">Menu</a>
+    <a href="#gallery" onclick="closeMobile()">Gallery</a>
+    <a href="#reviews" onclick="closeMobile()">Reviews</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+
+    <div class="hero-content">
+      <p class="hero-est">Established 1984 · Shah Faisal Colony, Karachi</p>
+      <h1 class="hero-name">
+        A-1 Peshawari
+        <span class="hero-name-highlight">Chapli Kabab</span>
+      </h1>
+      <div class="hero-line">
+        <span class="hero-line-bar"></span>
+        <span class="hero-line-icon">✦</span>
+        <span class="hero-line-bar"></span>
+      </div>
+      <p class="hero-tagline">Serving Authentic Peshawari Flavors Since 1984</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="#contact" class="btn-outline">Visit Us Today</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+    </div>
+  </section>
+
+  <div class="gold-line"></div>
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-img-wrap">
+          <div class="about-img-placeholder"></div>
+          <div class="about-frame"></div>
+          <div class="about-badge">
+            <span class="about-badge-year">40+</span>
+            <span class="about-badge-text">Years of<br>Excellence</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-header reveal">
+          <p class="section-label">Our Story</p>
+          <h2 class="section-title">A Legacy of<br><span>Authentic Flavor</span></h2>
+          <div class="divider"></div>
+          <p class="section-desc">
+            Since 1984, A-1 Peshawari Chapli Kabab &amp; BBQ has been the beating heart of authentic Pakistani cuisine in Shah Faisal Colony, Karachi. What started as a humble dream to bring the legendary flavors of Peshawar to the streets of Karachi has grown into one of the city's most beloved culinary institutions.
+          </p>
+          <p class="section-desc" style="margin-top: 16px;">
+            Our recipes are unchanged — passed down through generations, crafted with hand-picked spices, fresh meat, and a passion that only four decades of mastery can produce. Every bite is a journey to the North-West Frontier.
+          </p>
+        </div>
+
+        <div class="about-stats reveal reveal-delay-2">
+          <div class="about-stat">
+            <div class="about-stat-num">1984</div>
+            <div class="about-stat-label">Founded</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">40+</div>
+            <div class="about-stat-label">Years Serving</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">100%</div>
+            <div class="about-stat-label">Authentic</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">∞</div>
+            <div class="about-stat-label">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-line"></div>
+
+  <!-- ============================================================
+       SIGNATURE DISHES
+  ============================================================ -->
+  <section id="dishes">
+    <div class="section-header centered reveal">
+      <p class="section-label">House Favourites</p>
+      <h2 class="section-title">Our Signature <span>Dishes</span></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Each dish is a masterpiece — prepared with traditional methods, premium cuts, and the authentic spice blends that have made A-1 a household name.</p>
+    </div>
+
+    <div class="dishes-grid">
+
+      <div class="dish-card reveal reveal-delay-1">
+        <div class="dish-img dish-bg-1">
+          <div class="dish-img-inner">🥩</div>
+          <div class="dish-img-overlay"></div>
+          <span class="dish-badge">Signature</span>
+        </div>
+        <div class="dish-body">
+          <h3 class="dish-name">Peshawari Chapli Kabab</h3>
+          <p class="dish-desc">Our namesake — hand-formed patties of premium beef, tomatoes, eggs, coriander, and a secret blend of Peshawari spices, seared on a flat iron to perfection.</p>
+          <div class="dish-footer">
+            <span class="dish-price">PKR 350 / piece</span>
+            <span class="dish-tag">House Special</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dish-card reveal reveal-delay-2">
+        <div class="dish-img dish-bg-2">
+          <div class="dish-img-inner">🔥</div>
+          <div class="dish-img-overlay"></div>
+          <span class="dish-badge">BBQ</span>
+        </div>
+        <div class="dish-body">
+          <h3 class="dish-name">BBQ Mixed Platter</h3>
+          <p class="dish-desc">A royal spread of seekh kabab, boti, tikka, and reshmi kabab — slow-cooked over charcoal for that irresistible smoky depth.</p>
+          <div class="dish-footer">
+            <span class="dish-price">PKR 1,800</span>
+            <span class="dish-tag">For 2 Persons</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dish-card reveal reveal-delay-3">
+        <div class="dish-img dish-bg-3">
+          <div class="dish-img-inner">🫕</div>
+          <div class="dish-img-overlay"></div>
+          <span class="dish-badge">Popular</span>
+        </div>
+        <div class="dish-body">
+          <h3 class="dish-name">Mutton Karahi</h3>
+          <p class="dish-desc">Tender mutton slow-simmered in a wok with fresh tomatoes, green chilies, ginger, and aromatic spices. Served with naan, fresh from our tandoor.</p>
+          <div class="dish-footer">
+            <span class="dish-price">PKR 2,200</span>
+            <span class="dish-tag">Half · Full</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dish-card reveal reveal-delay-4">
+        <div class="dish-img dish-bg-4">
+          <div class="dish-img-inner">🍛</div>
+          <div class="dish-img-overlay"></div>
+        </div>
+        <div class="dish-body">
+          <h3 class="dish-name">Nihari</h3>
+          <p class="dish-desc">A slow-cooked overnight stew of beef shank and marrow, simmered for hours with warm whole spices. Topped with crispy fried onions and ginger julienne.</p>
+          <div class="dish-footer">
+            <span class="dish-price">PKR 650</span>
+            <span class="dish-tag">With Naan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dish-card reveal reveal-delay-5">
+        <div class="dish-img dish-bg-5">
+          <div class="dish-img-inner">🐟</div>
+          <div class="dish-img-overlay"></div>
+          <span class="dish-badge">Seasonal</span>
+        </div>
+        <div class="dish-body">
+          <h3 class="dish-name">Fish Specials</h3>
+          <p class="dish-desc">Freshly caught fish marinated in vibrant spices — served grilled, fried, or in a rich karahi. Seasonal availability ensures peak freshness.</p>
+          <div class="dish-footer">
+            <span class="dish-price">PKR 1,400</span>
+            <span class="dish-tag">Seasonal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dish-card reveal reveal-delay-6">
+        <div class="dish-img dish-bg-6">
+          <div class="dish-img-inner">🥘</div>
+          <div class="dish-img-overlay"></div>
+        </div>
+        <div class="dish-body">
+          <h3 class="dish-name">Katakat</h3>
+          <p class="dish-desc">The theatre of our kitchen — offal and masala chopped rhythmically on an iron griddle, a Lahori-Peshawari delicacy finished with cream and butter.</p>
+          <div class="dish-footer">
+            <span class="dish-price">PKR 900</span>
+            <span class="dish-tag">Classic</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="gold-line"></div>
+
+  <!-- ============================================================
+       MENU
+  ============================================================ -->
+  <section id="menu">
+    <div class="section-header centered reveal">
+      <p class="section-label">Full Menu</p>
+      <h2 class="section-title">What We <span>Serve</span></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div style="max-width:1200px; margin:0 auto;">
+      <div class="menu-tabs reveal">
+        <button class="menu-tab active" onclick="switchTab(this,'tab-kabab')">Kabab & BBQ</button>
+        <button class="menu-tab" onclick="switchTab(this,'tab-karahi')">Karahi & Curries</button>
+        <button class="menu-tab" onclick="switchTab(this,'tab-nihari')">Nihari & Katakat</button>
+        <button class="menu-tab" onclick="switchTab(this,'tab-fish')">Fish & Seafood</button>
+        <button class="menu-tab" onclick="switchTab(this,'tab-breads')">Breads & Extras</button>
+        <button class="menu-tab" onclick="switchTab(this,'tab-drinks')">Drinks</button>
+      </div>
+
+      <!-- Kabab & BBQ -->
+      <div id="tab-kabab" class="menu-panel active">
+        <div class="menu-grid reveal">
+          <div class="menu-item"><span class="menu-item-icon">🥩</span><div class="menu-item-info"><div class="menu-item-name">Peshawari Chapli Kabab</div><div class="menu-item-desc">Original recipe, premium beef — our legendary signature</div></div><span class="menu-item-price">PKR 350</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🍢</span><div class="menu-item-info"><div class="menu-item-name">Seekh Kabab</div><div class="menu-item-desc">Minced beef &amp; herbs on skewers, grilled over charcoal</div></div><span class="menu-item-price">PKR 280</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🔥</span><div class="menu-item-info"><div class="menu-item-name">Beef Tikka</div><div class="menu-item-desc">Marinated chunks, smoky charcoal grill, served with raita</div></div><span class="menu-item-price">PKR 450</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🍗</span><div class="menu-item-info"><div class="menu-item-name">Chicken Tikka</div><div class="menu-item-desc">Juicy chicken marinated in yogurt and spices, tandoor-grilled</div></div><span class="menu-item-price">PKR 380</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🥩</span><div class="menu-item-info"><div class="menu-item-name">Boti Kabab</div><div class="menu-item-desc">Tender mutton cubes, tenderised overnight, char-grilled</div></div><span class="menu-item-price">PKR 520</span></div>
+          <div class="menu-item"><span class="menu-item-icon">✨</span><div class="menu-item-info"><div class="menu-item-name">BBQ Mixed Platter (2 pax)</div><div class="menu-item-desc">Seekh, boti, tikka, reshmi — the full BBQ experience</div></div><span class="menu-item-price">PKR 1,800</span></div>
+        </div>
+      </div>
+
+      <!-- Karahi -->
+      <div id="tab-karahi" class="menu-panel">
+        <div class="menu-grid reveal">
+          <div class="menu-item"><span class="menu-item-icon">🫕</span><div class="menu-item-info"><div class="menu-item-name">Mutton Karahi (Full)</div><div class="menu-item-desc">Slow-cooked in a wok with tomatoes and premium spices</div></div><span class="menu-item-price">PKR 2,200</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🫕</span><div class="menu-item-info"><div class="menu-item-name">Mutton Karahi (Half)</div><div class="menu-item-desc">Same great taste in a smaller portion</div></div><span class="menu-item-price">PKR 1,200</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🍗</span><div class="menu-item-info"><div class="menu-item-name">Chicken Karahi (Full)</div><div class="menu-item-desc">Tender chicken in a spiced tomato-ginger base</div></div><span class="menu-item-price">PKR 1,400</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🥩</span><div class="menu-item-info"><div class="menu-item-name">Beef Karahi (Full)</div><div class="menu-item-desc">Rich beef karahi with green chilies and aromatic spices</div></div><span class="menu-item-price">PKR 1,800</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🫕</span><div class="menu-item-info"><div class="menu-item-name">Peshawari White Karahi</div><div class="menu-item-desc">Milk-based creamy karahi — a Peshawari secret</div></div><span class="menu-item-price">PKR 1,600</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🥘</span><div class="menu-item-info"><div class="menu-item-name">Brain Masala</div><div class="menu-item-desc">Tender goat brain in a fragrant spice masala</div></div><span class="menu-item-price">PKR 700</span></div>
+        </div>
+      </div>
+
+      <!-- Nihari -->
+      <div id="tab-nihari" class="menu-panel">
+        <div class="menu-grid reveal">
+          <div class="menu-item"><span class="menu-item-icon">🍛</span><div class="menu-item-info"><div class="menu-item-name">Beef Nihari</div><div class="menu-item-desc">Overnight slow-cooked beef shank with whole spices</div></div><span class="menu-item-price">PKR 650</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🦴</span><div class="menu-item-info"><div class="menu-item-name">Nihari with Maghaz</div><div class="menu-item-desc">Nihari enriched with brain — the indulgent version</div></div><span class="menu-item-price">PKR 850</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🥘</span><div class="menu-item-info"><div class="menu-item-name">Katakat</div><div class="menu-item-desc">Classic offal katakat on griddle with aromatic masala</div></div><span class="menu-item-price">PKR 900</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🥩</span><div class="menu-item-info"><div class="menu-item-name">Liver (Kaleji)</div><div class="menu-item-desc">Spiced liver pan-tossed with onions and green chilies</div></div><span class="menu-item-price">PKR 600</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🍲</span><div class="menu-item-info"><div class="menu-item-name">Paya (Trotters)</div><div class="menu-item-desc">Gelatinous slow-cooked trotters in spiced broth</div></div><span class="menu-item-price">PKR 700</span></div>
+          <div class="menu-item"><span class="menu-item-icon">✨</span><div class="menu-item-info"><div class="menu-item-name">Haleem</div><div class="menu-item-desc">Slow-cooked wheat, lentils and meat — comfort in a bowl</div></div><span class="menu-item-price">PKR 500</span></div>
+        </div>
+      </div>
+
+      <!-- Fish -->
+      <div id="tab-fish" class="menu-panel">
+        <div class="menu-grid reveal">
+          <div class="menu-item"><span class="menu-item-icon">🐟</span><div class="menu-item-info"><div class="menu-item-name">Fish Karahi</div><div class="menu-item-desc">Fresh fish in a spiced tomato karahi — Peshawari style</div></div><span class="menu-item-price">PKR 1,400</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🍽️</span><div class="menu-item-info"><div class="menu-item-name">Fish Fry (Whole)</div><div class="menu-item-desc">Whole marinated fish deep-fried to a golden crisp</div></div><span class="menu-item-price">PKR 1,200</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🔥</span><div class="menu-item-info"><div class="menu-item-name">Fish Tikka</div><div class="menu-item-desc">Marinated fish tikka pieces, grilled over charcoal</div></div><span class="menu-item-price">PKR 900</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🐠</span><div class="menu-item-info"><div class="menu-item-name">Fish Masala</div><div class="menu-item-desc">Fish sautéed with spices, tomatoes and fresh herbs</div></div><span class="menu-item-price">PKR 1,100</span></div>
+        </div>
+      </div>
+
+      <!-- Breads -->
+      <div id="tab-breads" class="menu-panel">
+        <div class="menu-grid reveal">
+          <div class="menu-item"><span class="menu-item-icon">🫓</span><div class="menu-item-info"><div class="menu-item-name">Peshawari Naan</div><div class="menu-item-desc">Fluffy oven-fresh naan from our traditional clay tandoor</div></div><span class="menu-item-price">PKR 60</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🥙</span><div class="menu-item-info"><div class="menu-item-name">Roghni Naan</div><div class="menu-item-desc">Buttery naan sprinkled with sesame and poppy seeds</div></div><span class="menu-item-price">PKR 80</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🌾</span><div class="menu-item-info"><div class="menu-item-name">Tandoori Roti</div><div class="menu-item-desc">Whole wheat roti baked fresh in tandoor</div></div><span class="menu-item-price">PKR 40</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🥗</span><div class="menu-item-info"><div class="menu-item-name">Raita</div><div class="menu-item-desc">Cool yogurt dip with cumin and mint</div></div><span class="menu-item-price">PKR 120</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🥒</span><div class="menu-item-info"><div class="menu-item-name">Salad Platter</div><div class="menu-item-desc">Fresh onion, tomato, cucumber, lemon, green chili</div></div><span class="menu-item-price">PKR 150</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🫙</span><div class="menu-item-info"><div class="menu-item-name">Chutney Set</div><div class="menu-item-desc">Mint, tamarind and green chili chutneys</div></div><span class="menu-item-price">PKR 80</span></div>
+        </div>
+      </div>
+
+      <!-- Drinks -->
+      <div id="tab-drinks" class="menu-panel">
+        <div class="menu-grid reveal">
+          <div class="menu-item"><span class="menu-item-icon">🥛</span><div class="menu-item-info"><div class="menu-item-name">Lassi (Sweet)</div><div class="menu-item-desc">Thick creamy churned yogurt drink, topped with cream</div></div><span class="menu-item-price">PKR 200</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🥛</span><div class="menu-item-info"><div class="menu-item-name">Lassi (Salted)</div><div class="menu-item-desc">Traditional salted lassi with roasted cumin</div></div><span class="menu-item-price">PKR 180</span></div>
+          <div class="menu-item"><span class="menu-item-icon">☕</span><div class="menu-item-info"><div class="menu-item-name">Doodh Pati Chai</div><div class="menu-item-desc">Traditional milk tea brewed strong — the Peshawari way</div></div><span class="menu-item-price">PKR 120</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🧃</span><div class="menu-item-info"><div class="menu-item-name">Fresh Lemonade</div><div class="menu-item-desc">Chilled fresh lemon with mint and a hint of salt</div></div><span class="menu-item-price">PKR 150</span></div>
+          <div class="menu-item"><span class="menu-item-icon">🥤</span><div class="menu-item-info"><div class="menu-item-name">Soft Drinks</div><div class="menu-item-desc">Pepsi, 7UP, Mirinda — chilled cans</div></div><span class="menu-item-price">PKR 100</span></div>
+          <div class="menu-item"><span class="menu-item-icon">💧</span><div class="menu-item-info"><div class="menu-item-name">Water Bottle</div><div class="menu-item-desc">Chilled mineral water</div></div><span class="menu-item-price">PKR 60</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-line"></div>
+
+  <!-- ============================================================
+       GALLERY
+  ============================================================ -->
+  <section id="gallery">
+    <div class="section-header centered reveal">
+      <p class="section-label">Our Kitchen</p>
+      <h2 class="section-title">A Feast for the <span>Eyes</span></h2>
+      <div class="divider"></div>
+      <p class="section-desc">A glimpse into the flavours, fire, and warmth that make every visit unforgettable.</p>
+    </div>
+
+    <div class="gallery-masonry reveal" id="galleryGrid">
+
+      <div class="gallery-item" onclick="openLightbox('🥩')">
+        <div class="gallery-placeholder gallery-h1">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;z-index:1">🥩</div>
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#2A1008,#1A0805)"></div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⤢</div></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('🔥')">
+        <div class="gallery-placeholder gallery-h2">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;z-index:1">🔥</div>
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1A1008,#0E0A06)"></div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⤢</div></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('🫕')">
+        <div class="gallery-placeholder gallery-h3">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;z-index:1">🫕</div>
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1A0A0A,#120808)"></div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⤢</div></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('🍢')">
+        <div class="gallery-placeholder gallery-h4">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;z-index:1">🍢</div>
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0E1218,#0A0C12)"></div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⤢</div></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('🍛')">
+        <div class="gallery-placeholder gallery-h5">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;z-index:1">🍛</div>
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#180E08,#100A06)"></div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⤢</div></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('🐟')">
+        <div class="gallery-placeholder gallery-h6">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;z-index:1">🐟</div>
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0D1818,#08100E)"></div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⤢</div></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('🥘')">
+        <div class="gallery-placeholder gallery-h7">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;z-index:1">🥘</div>
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#181210,#100E0A)"></div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⤢</div></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('🫓')">
+        <div class="gallery-placeholder gallery-h8">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;z-index:1">🫓</div>
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1A1608,#121006)"></div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⤢</div></div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('🥛')">
+        <div class="gallery-placeholder gallery-h9">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:5rem;z-index:1">🥛</div>
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#101820,#0A1016)"></div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-zoom">⤢</div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <div class="lightbox-content" id="lightboxContent"></div>
+  </div>
+
+  <div class="gold-line"></div>
+
+  <!-- ============================================================
+       WHY CHOOSE US
+  ============================================================ -->
+  <section id="why">
+    <div class="section-header centered reveal">
+      <p class="section-label">Why A-1</p>
+      <h2 class="section-title">The <span>A-1</span> Difference</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <span class="why-icon">🌿</span>
+        <h3 class="why-title">Fresh Daily Ingredients</h3>
+        <p class="why-desc">Every morning we source the freshest meat, vegetables, and spices. Nothing is pre-frozen; nothing is compromised.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <span class="why-icon">📜</span>
+        <h3 class="why-title">Original Recipes Since 1984</h3>
+        <p class="why-desc">Our recipes have not changed in 40 years. Passed down through family tradition, each dish is a living piece of Peshawari heritage.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <span class="why-icon">👨‍👩‍👧‍👦</span>
+        <h3 class="why-title">Family Atmosphere</h3>
+        <p class="why-desc">We welcome families, friends, and gatherings of all kinds. Our warm, welcoming environment makes every visit feel like home.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-4">
+        <span class="why-icon">⭐</span>
+        <h3 class="why-title">Unmatched Quality</h3>
+        <p class="why-desc">Four decades of customer loyalty speak for themselves. We take pride in consistent, exceptional quality with every single dish we serve.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-line"></div>
+
+  <!-- ============================================================
+       REVIEWS
+  ============================================================ -->
+  <section id="reviews">
+    <div class="section-header centered reveal">
+      <p class="section-label">Testimonials</p>
+      <h2 class="section-title">What Our Guests <span>Say</span></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="reviews-slider-wrap reveal">
+      <div class="reviews-track">
+        <div class="reviews-inner" id="reviewsInner">
+
+          <div class="review-card">
+            <span class="review-quote-icon">"</span>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">The Chapli Kabab at A-1 is without question the best I have ever had in Karachi. The spice blend is just perfect — crispy on the outside, juicy inside. I have been a loyal customer for over 15 years and I cannot imagine visiting Shah Faisal Colony without stopping here.</p>
+            <div class="review-author">Ahmed Raza Khan</div>
+            <div class="review-meta">Regular Guest · Karachi</div>
+          </div>
+
+          <div class="review-card">
+            <span class="review-quote-icon">"</span>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">We brought family visiting from Lahore to A-1 Peshawari and they were absolutely floored. The Mutton Karahi was thick, spiced beautifully, and the naan was hot and fluffy. This place is a Karachi institution and deserves every bit of its reputation.</p>
+            <div class="review-author">Sana Mirza</div>
+            <div class="review-meta">Food Blogger · Karachi</div>
+          </div>
+
+          <div class="review-card">
+            <span class="review-quote-icon">"</span>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">The Nihari here is in a league of its own. Rich, deep, slow-cooked — I could taste 40 years of tradition in every spoonful. The service is warm and the prices are incredibly fair for the quality. A must-visit for anyone serious about Pakistani cuisine.</p>
+            <div class="review-author">Tariq Mahmood</div>
+            <div class="review-meta">Karachi Foodie · DHA</div>
+          </div>
+
+          <div class="review-card">
+            <span class="review-quote-icon">"</span>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">My grandfather first brought me here in the 1990s. Today I bring my own children. Some things in Karachi change — A-1 never does. The BBQ platter, the kabab, the lassi — it is exactly as I remember. This is generational love on a plate.</p>
+            <div class="review-author">Faisal Hussain</div>
+            <div class="review-meta">Architect · Gulshan</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="slider-controls">
+        <button class="slider-btn" id="sliderPrev">&#8592;</button>
+        <div class="slider-dots" id="sliderDots"></div>
+        <button class="slider-btn" id="sliderNext">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-line"></div>
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact">
+    <div class="section-header centered reveal">
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">Come <span>Visit Us</span></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="contact-wrap">
+      <!-- Info side -->
+      <div class="contact-info reveal">
+
+        <div class="contact-block">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-block-title">Location</div>
+            <div class="contact-block-detail">Shah Faisal Colony, Karachi,<br>Sindh, Pakistan</div>
+          </div>
+        </div>
+
+        <div class="contact-block">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-block-title">Phone & WhatsApp</div>
+            <div class="contact-block-detail">
+              <a href="tel:+923211124404">+92 321 1124404</a>
+            </div>
+            <a href="https://wa.me/923211124404?text=Hello!%20I%20would%20like%20to%20enquire%20about%20your%20menu." target="_blank" class="whatsapp-btn">
+              💬 Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-block">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-block-title">Opening Hours</div>
+            <div class="hours-list" style="margin-top:8px;">
+              <div class="hours-row"><span>Monday – Thursday</span><span>12:00 PM – 1:00 AM</span></div>
+              <div class="hours-row"><span>Friday</span><span>1:30 PM – 2:00 AM</span></div>
+              <div class="hours-row"><span>Saturday – Sunday</span><span>11:00 AM – 2:00 AM</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          Shah Faisal Colony, Karachi
+        </div>
+
+      </div>
+
+      <!-- Form side -->
+      <div class="reveal reveal-delay-2">
+        <div class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input type="text" class="form-input" placeholder="e.g. Ahmed Khan" id="fname" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-input" placeholder="+92 3XX XXXXXXX" id="fphone" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email (Optional)</label>
+            <input type="email" class="form-input" placeholder="your@email.com" id="femail" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Enquiry Type</label>
+            <select class="form-select form-input" id="ftype">
+              <option value="">Select enquiry type</option>
+              <option>General Enquiry</option>
+              <option>Bulk / Catering Order</option>
+              <option>Party Reservation</option>
+              <option>Feedback / Complaint</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Tell us how we can help you..." id="fmessage"></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">Send Message ✦</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          ✅ Thank you! We'll be in touch shortly.<br>
+          <small style="opacity:0.7;font-size:0.8rem;">Or call us directly: +92 321 1124404</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">A-1 <span>Peshawari</span></div>
+        <p class="footer-tagline">Serving Authentic Peshawari Flavors Since 1984. A legacy of taste, tradition, and love for Pakistani cuisine.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">f</a>
+          <a href="#" class="social-link" title="Instagram">◎</a>
+          <a href="https://wa.me/923211124404" target="_blank" class="social-link" title="WhatsApp">💬</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#dishes">Signature Dishes</a></li>
+          <li><a href="#menu">Full Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Our Specialties</h4>
+        <ul>
+          <li><a href="#dishes">Chapli Kabab</a></li>
+          <li><a href="#dishes">BBQ Platter</a></li>
+          <li><a href="#dishes">Mutton Karahi</a></li>
+          <li><a href="#dishes">Nihari</a></li>
+          <li><a href="#dishes">Katakat</a></li>
+          <li><a href="#dishes">Fish Special</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <div class="hours-list">
+          <div class="hours-row"><span>Mon – Thu</span><span>12 PM – 1 AM</span></div>
+          <div class="hours-row"><span>Friday</span><span>1:30 PM – 2 AM</span></div>
+          <div class="hours-row"><span>Sat – Sun</span><span>11 AM – 2 AM</span></div>
+        </div>
+        <div style="margin-top:20px;">
+          <a href="tel:+923211124404" style="font-size:0.88rem;color:var(--gold);">+92 321 1124404</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 <span>A-1 Peshawari Chapli Kabab & BBQ</span>. All rights reserved. Est. 1984, Karachi.</p>
+      <p class="footer-copy" style="opacity:0.5;">Shah Faisal Colony, Karachi, Pakistan</p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ---- Loader ---- */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 900);
+    });
+
+    /* ---- Navbar scroll ---- */
+    const navbar = document.getElementById('navbar');
+    const backTop = document.getElementById('back-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+        backTop.classList.add('visible');
+      } else {
+        navbar.classList.remove('scrolled');
+        backTop.classList.remove('visible');
+      }
+    });
+
+    /* ---- Hamburger / Mobile menu ---- */
+    const ham  = document.getElementById('hamburger');
+    const mmenu = document.getElementById('mobileMenu');
+    ham.addEventListener('click', () => {
+      ham.classList.toggle('active');
+      mmenu.classList.toggle('open');
+    });
+    function closeMobile() {
+      ham.classList.remove('active');
+      mmenu.classList.remove('open');
+    }
+
+    /* ---- Scroll reveal ---- */
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => revealObs.observe(r));
+
+    /* ---- Menu tabs ---- */
+    function switchTab(btn, panelId) {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+
+    /* ---- Gallery lightbox ---- */
+    function openLightbox(icon) {
+      document.getElementById('lightboxContent').innerHTML = '<div>' + icon + '</div><p style="font-family:\'Cinzel\',serif;font-size:1rem;color:var(--gold);margin-top:16px;letter-spacing:0.1em">A-1 Peshawari</p>';
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    /* ---- Reviews slider ---- */
+    let currentSlide = 0;
+    const inner      = document.getElementById('reviewsInner');
+    const dotsWrap   = document.getElementById('sliderDots');
+    const cards      = inner.querySelectorAll('.review-card');
+    const total      = cards.length;
+
+    // Build dots
+    for (let i = 0; i < total; i++) {
+      const d = document.createElement('div');
+      d.className = 'slider-dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => goTo(i);
+      dotsWrap.appendChild(d);
+    }
+
+    function goTo(n) {
+      currentSlide = (n + total) % total;
+      inner.style.transform = `translateX(-${currentSlide * 100}%)`;
+      document.querySelectorAll('.slider-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    document.getElementById('sliderPrev').onclick = () => goTo(currentSlide - 1);
+    document.getElementById('sliderNext').onclick = () => goTo(currentSlide + 1);
+
+    // Auto-advance
+    setInterval(() => goTo(currentSlide + 1), 6000);
+
+    // Touch swipe
+    let touchStartX = 0;
+    inner.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+    inner.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) goTo(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+    });
+
+    /* ---- Contact form ---- */
+    function submitForm() {
+      const name = document.getElementById('fname').value.trim();
+      const phone = document.getElementById('fphone').value.trim();
+      if (!name || !phone) {
+        alert('Please enter your name and phone number.');
+        return;
+      }
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+
+    /* ---- Smooth nav active highlight (optional enhancement) ---- */
+    const sections = document.querySelectorAll('section[id]');
+    const navAs    = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+      });
+      navAs.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--gold)' : '';
+      });
+    });
+  </script>
+
+</body>
+</html>
